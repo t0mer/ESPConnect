@@ -129,6 +129,8 @@ npm run cf:dev         # build and preview locally with the Workers runtime (htt
 npm run cf:deploy      # build and deploy to https://espconnect.<your-subdomain>.workers.dev
 ```
 
+A brand-new Cloudflare account must register its `workers.dev` subdomain (in the dashboard, or via the first interactive `npm run cf:deploy`) before non-interactive deploys succeed.
+
 To deploy from GitHub Actions, add the `CLOUDFLARE_API_TOKEN` (with the *Edit Cloudflare Workers* permission) and `CLOUDFLARE_ACCOUNT_ID` repository secrets, then run the **Deploy to Cloudflare Workers** workflow manually from the Actions tab. Change `name` in `wrangler.jsonc` to deploy under a different Worker name, or add a custom domain from the Cloudflare dashboard.
 
 ## Privacy & Security
