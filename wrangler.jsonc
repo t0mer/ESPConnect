@@ -6,8 +6,6 @@
   "compatibility_date": "2026-12-01",
   "assets": {
     // Vite build output (`npm run build`).
-    "directory": "./dist",
-    // Unknown paths fall back to index.html instead of a 404.
-    "not_found_handling": "single-page-application"
+    "directory": "./dist"
   }
 }
