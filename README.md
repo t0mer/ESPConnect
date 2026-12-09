@@ -118,6 +118,21 @@ docker run --rm -p 8080:80 espconnect
 ### 3. Run the Built Version Locally (Static Server)
 Follow instructions in the [latest release](https://github.com/thelastoutpostworkshop/ESPConnect/releases/latest) 
 
+### 4. Deploy to Cloudflare Workers
+
+ESPConnect can be hosted on [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/) as a static-assets-only Worker (no server code). The configuration lives in [`wrangler.jsonc`](./wrangler.jsonc) and serves the Vite build output from `dist/`. Workers are served over HTTPS, which Web Serial requires.
+
+```bash
+npm install
+npx wrangler login     # one-time authentication with your Cloudflare account
+npm run cf:dev         # build and preview locally with the Workers runtime (http://localhost:8787)
+npm run cf:deploy      # build and deploy to https://espconnect.<your-subdomain>.workers.dev
+```
+
+A brand-new Cloudflare account must register its `workers.dev` subdomain (in the dashboard, or via the first interactive `npm run cf:deploy`) before non-interactive deploys succeed.
+
+To deploy from GitHub Actions, add the `CLOUDFLARE_API_TOKEN` (with the *Edit Cloudflare Workers* permission) and `CLOUDFLARE_ACCOUNT_ID` repository secrets, then run the **Deploy to Cloudflare Workers** workflow manually from the Actions tab. Change `name` in `wrangler.jsonc` to deploy under a different Worker name, or add a custom domain from the Cloudflare dashboard.
+
 ## Privacy & Security
 ESPConnect runs fully in your browser—there is no backend, account, or telemetry. Firmware files, backups, and diagnostics stay local and only move when you download them yourself. Always flash firmware from trusted sources.
 
