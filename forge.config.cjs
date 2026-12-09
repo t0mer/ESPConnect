@@ -24,6 +24,8 @@ module.exports = {
       /tsconfig\.json/,
       /vite\.config\.(js|ts)$/,
       /^\/Dockerfile$/,
+      /^\/wrangler\.jsonc$/,
+      /^\/\.wrangler/,
       /\.md$/,
     ],
   },
